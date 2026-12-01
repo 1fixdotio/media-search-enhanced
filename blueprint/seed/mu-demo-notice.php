@@ -39,6 +39,13 @@ add_action( 'admin_notices', function () {
 				or search any attachment's numeric ID for an exact match.
 			</p>
 		<?php endif; ?>
+		<?php if ( class_exists( 'Media_Search_Enhanced_Photo_Keywords' ) ) : // Keyword search ships in MSE 1.1.0. ?>
+			<p style="margin:0.25em 0;">
+				Two photos also have IPTC keywords embedded in the image file.
+				Search <a href="<?php echo esc_url( admin_url( 'upload.php?mode=list&s=valley' ) ); ?>"><code>valley</code></a>:
+				no title, filename, alt text, caption or description mentions it, but MSE finds both photos through their keywords.
+			</p>
+		<?php endif; ?>
 	</div>
 	<?php
 } );
