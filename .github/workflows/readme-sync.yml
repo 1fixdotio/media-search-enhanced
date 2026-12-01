@@ -1,0 +1,33 @@
+name: Update readme and assets on WordPress.org
+
+# Run by hand (Actions tab, or `gh workflow run readme-sync.yml`) to publish a
+# readme-only change, such as "Tested up to", without a new release.
+#
+# Copies README.txt to trunk and to the stable tag's folder, which is the copy
+# WordPress.org shows, and .wordpress-org/ to assets. It stops without
+# deploying if any other plugin file on the branch differs from trunk, i.e.
+# from the last release. Don't run it while README.txt describes unreleased
+# changes or a Stable tag that hasn't been released yet.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  update:
+    name: Update readme and assets
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: WordPress.org plugin asset/readme update
+        uses: 10up/action-wordpress-plugin-asset-update@stable
+        env:
+          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+          SLUG: media-search-enhanced
+          # The action defaults to readme.txt; on the Linux runner that misses
+          # README.txt and leaves the stable tag's copy unchanged.
+          README_NAME: README.txt
