@@ -3,7 +3,7 @@
   "meta": {
     "title": "Media Search Enhanced — Cross-field Search Demo",
     "author": "1fixdotio",
-    "description": "Seeded Media Library demonstrating search across title, filename, alt text, caption, description, and ID. Search 'mountain' to see 6 hits (core WP would find only 3)."
+    "description": "Seeded Media Library demonstrating search across title, filename, alt text, caption, description, ID, and embedded photo keywords. Search 'mountain' to see 6 hits (core WP would find only 3), or 'valley' to find photos by the IPTC keywords embedded in them."
   },
   "login": true,
   "landingPage": "/wp-admin/upload.php?mode=list&s=mountain",
@@ -12,7 +12,7 @@
       "step": "installPlugin",
       "pluginData": {
         "resource": "url",
-        "url": "https://github.com/1fixdotio/media-search-enhanced/releases/download/v1.0.1/media-search-enhanced.zip"
+        "url": "https://github.com/1fixdotio/media-search-enhanced/releases/download/v1.1.0/media-search-enhanced.zip"
       },
       "options": { "activate": true }
     },
