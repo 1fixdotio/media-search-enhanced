@@ -5,7 +5,7 @@ Donate link: https://1fix.io/
 Tags: media library, media, attachment
 Requires at least: 3.5
 Tested up to: 6.8.3
-Stable tag: 1.0.1
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -13,7 +13,7 @@ Search through all fields in Media Library.
 
 == Description ==
 
-**Try it live in your browser** — [launch the WordPress Playground demo](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/1fixdotio/media-search-enhanced/master/blueprint/playground.blueprint.json). Boots a WordPress instance with this plugin active and a Media Library seeded with 8 attachments, so you can see the cross-field search in action immediately. Searching `mountain` returns 6 hits (matches in filename and alt text included) — core WordPress search would only find 3.
+**Try it live in your browser** — [launch the WordPress Playground demo](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/1fixdotio/media-search-enhanced/master/blueprint/playground.blueprint.json). Boots a WordPress instance with this plugin active and a Media Library seeded with 8 attachments, so you can see the cross-field search in action immediately. Searching `mountain` returns 6 hits (matches in filename and alt text included) — core WordPress search would only find 3. Searching `valley` finds two photos by the keywords embedded in them, which no other field mentions.
 
 This plugin is made for:
 
@@ -77,7 +77,7 @@ The filter also receives the `WP_Query` being searched, so you can turn keyword 
 
 == Changelog ==
 
-= Unreleased =
+= 1.1.0 =
 * New: The search also matches the IPTC keywords embedded in photos. Filter `mse_search_photo_keywords` turns this off. Props @markhowellsmead.
 * Note: Photos uploaded before this version are indexed by a background task (WP-Cron) after updating. On large libraries their keywords become searchable as indexing progresses. The task runs again whenever the plugin is activated, to pick up photos uploaded or changed while it was inactive.
 

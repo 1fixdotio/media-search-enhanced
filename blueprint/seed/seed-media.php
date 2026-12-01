@@ -37,6 +37,15 @@ wp_mkdir_p( $target_dir );
  *   #6 no match      (stays out of results)
  *   #7 filename+alt  (MSE only; double-match into both filename and alt)
  *   #8 id demo       (search by numeric ID — MSE exact-match)
+ *
+ * Two of the JPEGs also carry IPTC keywords (2#025) in the file itself.
+ * wp_generate_attachment_metadata() reads them into image_meta, and MSE 1.1.0+
+ * indexes them when the metadata is saved:
+ *   photo-05.jpg  autumn, valley, hikers, fall colors
+ *   photo-08.jpg  valley, lake, backpacker, golden hour
+ * No other field mentions "valley", so searching it finds both photos through
+ * their keywords alone (core finds neither). No keyword contains "mountain",
+ * so the counts above are unchanged.
  */
 $seed = array(
 	array( 'file' => 'photo-01.jpg',                 'title' => 'Mountain sunset at Rainier' ),

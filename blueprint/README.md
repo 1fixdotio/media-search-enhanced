@@ -24,12 +24,25 @@ The library is seeded with 8 attachments. Seven relate to mountains — but `mou
 
 Core WP returns 3 hits. MSE returns 6. The three extra hits — filename-only, alt-only, and filename+alt — are the headline difference. Hover any row to grab its ID, then search that number to see the exact-ID match.
 
+### Photo keywords (MSE 1.1.0+)
+
+Two photos carry IPTC keywords (`2#025`) embedded in the JPEG itself. WordPress reads them into the attachment metadata on upload, and MSE indexes them for search:
+
+| File | Embedded keywords |
+|---|---|
+| `photo-05.jpg` | autumn, valley, hikers, fall colors |
+| `photo-08.jpg` | valley, lake, backpacker, golden hour |
+
+No title, filename, alt text, caption or description mentions `valley`, so searching it shows matches that come from the keywords alone: MSE finds both photos, core WP finds neither. No keyword contains `mountain`, so the counts in the table above don't change.
+
+The admin notice only suggests `valley` when the installed plugin has keyword search (`class_exists( 'Media_Search_Enhanced_Photo_Keywords' )`), so the demo stays accurate while `pluginData` is pinned to an older release.
+
 ## Files
 
 - `playground.blueprint.json` — the Blueprint; fetch URL above points at this.
 - `seed/seed-media.php` — runs inside Playground's PHP. Downloads the placeholder images and creates 8 attachments with crafted metadata.
 - `seed/mu-demo-notice.php` — mu-plugin that prints the explanatory admin notice on `upload.php`. Only loaded inside the demo.
-- `seed/images/*.jpg` — 8 CC0 photos (7 mountain landscapes + 1 forest scene) sourced via the Openverse API, resized to fit within 800px.
+- `seed/images/*.jpg` — 8 CC0 photos (7 mountain landscapes + 1 forest scene) sourced via the Openverse API, resized to fit within 800px. `photo-05.jpg` and `photo-08.jpg` also carry the IPTC keywords listed above, written with PHP's `iptcembed()` (which replaces the file's APP13 segment). Check them with `exiftool -IPTC:Keywords <file>`, or in PHP with `getimagesize( $file, $info )` and `iptcparse( $info['APP13'] )`.
 
 ## How it works
 
@@ -39,7 +52,7 @@ Boot sequence when someone opens the Playground link:
 2. `installPlugin` downloads the pinned plugin zip from the GitHub release asset and activates the plugin.
 3. `writeFile` drops `mu-demo-notice.php` into `wp-content/mu-plugins/`.
 4. `writeFile` drops `seed-media.php` into `/tmp/`.
-5. `runPHP` loads WordPress and runs the seed script — fetches the 8 CC0 photos from `raw.githubusercontent.com` and creates attachment posts with the crafted metadata.
+5. `runPHP` loads WordPress and runs the seed script — fetches the 8 CC0 photos from `raw.githubusercontent.com` and creates attachment posts with the crafted metadata. Generating the attachment metadata reads the embedded IPTC keywords, and the plugin's meta hooks index them right away, so the keyword search works without waiting for the WP-Cron backfill.
 6. Browser opens on `/wp-admin/upload.php?mode=list&s=mountain`; the mu-plugin notice explains the demo.
 
 Because the seed script and mu-plugin are fetched from the repo's raw URLs, the Blueprint only works after the files are on `master`. Local edits to these files don't take effect until pushed.
