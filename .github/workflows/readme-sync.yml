@@ -8,6 +8,10 @@ name: Update readme and assets on WordPress.org
 # deploying if any other plugin file on the branch differs from trunk, i.e.
 # from the last release. Don't run it while README.txt describes unreleased
 # changes or a Stable tag that hasn't been released yet.
+#
+# WordPress.org takes "Tested up to" (and "Requires at least") from the plugin
+# file's header when it has one, ignoring README.txt. media-search-enhanced.php
+# deliberately has no "Tested up to" line, so README.txt sets it; don't add one.
 on:
   workflow_dispatch:
 
