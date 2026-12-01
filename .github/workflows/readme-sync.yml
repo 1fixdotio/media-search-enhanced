@@ -22,8 +22,11 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
+      # Pinned to a commit, not the movable `stable` branch, because this step
+      # receives the WordPress.org SVN credentials. To update, review the
+      # action's deploy.sh at the new release and replace the SHA and version.
       - name: WordPress.org plugin asset/readme update
-        uses: 10up/action-wordpress-plugin-asset-update@stable
+        uses: 10up/action-wordpress-plugin-asset-update@2480306f6f693672726d08b5917ea114cb2825f7 # 2.2.0
         env:
           SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
           SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
